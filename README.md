@@ -90,6 +90,164 @@ Buka browser Anda dan akses aplikasi di **[http://127.0.0.1:8000](http://127.0.0
 
 ---
 
+## 🌐 Langkah Instalasi di Hosting
+
+Aplikasi HPP UMKM menggunakan stack modern **Laravel + React (Inertia.js)**. Berikut adalah panduan instalasi untuk dua skenario hosting yang paling umum digunakan:
+
+---
+
+### Skenario A: Shared Hosting (cPanel)
+
+Langkah paling aman untuk Shared Hosting tanpa akses SSH root:
+
+#### 1. Persiapan Aset di Komputer Lokal (Sebelum Upload)
+Agar server hosting tidak perlu menjalankan proses kompilasi Node.js, compile semua aset JavaScript/CSS di komputer lokal Anda terlebih dahulu:
+```bash
+# Compile aset frontend (React + Tailwind) ke public/build
+npm run build
+
+# Install composer dependencies khusus untuk server produksi
+composer install --no-dev --optimize-autoloader
+```
+
+#### 2. Unggah File ke cPanel
+1. Buat folder proyek baru di direktori home akun cPanel Anda (di luar `public_html`), misalnya `/home/username/hpp-umkm`.
+2. Kompres/Zip semua file di folder lokal Anda (kecuali folder `node_modules`, `.git`, dan file `.env`).
+3. Unggah file ZIP tersebut ke folder `/home/username/hpp-umkm` di cPanel menggunakan **File Manager**, lalu ekstrak.
+
+#### 3. Konfigurasi Document Root (Penting!)
+Di Laravel, titik masuk utama aplikasi berada di folder `public`.
+- **Rekomendasi Utama (Modern cPanel):** Buka menu **Domains** di cPanel, cari domain Anda, lalu ubah **Document Root**-nya agar mengarah langsung ke `/home/username/hpp-umkm/public`.
+- **Solusi Alternatif (Jika Document Root tidak bisa diubah):**
+  1. Pindahkan isi dari folder `/home/username/hpp-umkm/public` ke folder `public_html` domain utama Anda.
+  2. Buka file `public_html/index.php` dan sesuaikan path bootstrap di baris berikut:
+     ```php
+     // Ubah baris pemanggilan bootstrap dari default ke folder proyek Anda
+     require __DIR__.'/../hpp-umkm/bootstrap/app.php';
+     ```
+
+#### 4. Konfigurasi Database & Environment
+1. Buat database baru, user database baru, dan berikan semua hak akses (*privileges*) melalui menu **MySQL Database Wizard** di cPanel.
+2. Di File Manager cPanel, buat file baru bernama `.env` di dalam folder `/home/username/hpp-umkm/` lalu isi parameter koneksi database Anda:
+   ```env
+   APP_ENV=production
+   APP_DEBUG=false
+   APP_URL=https://domainanda.com
+
+   DB_CONNECTION=mysql
+   DB_HOST=127.0.0.1
+   DB_PORT=3306
+   DB_DATABASE=nama_database_anda
+   DB_USERNAME=user_database_anda
+   DB_PASSWORD=password_database_anda
+   ```
+3. Generate application key dengan menjalankan file cron job sekali atau akses terminal cPanel (jika tersedia):
+   ```bash
+   php artisan key:generate
+   ```
+
+#### 5. Menjalankan Database Migrations di Shared Hosting
+- **Opsi 1 (Jika cPanel memiliki akses Terminal):**
+  Jalankan perintah berikut di folder proyek `/home/username/hpp-umkm`:
+  ```bash
+  php php artisan migrate --force
+  ```
+- **Opsi 2 (Melalui Cron Job cPanel jika Terminal tidak aktif):**
+  Tambahkan cron job baru di cPanel dengan perintah sekali jalan:
+  ```bash
+  cd /home/username/hpp-umkm && php artisan migrate --force
+  ```
+  Hapus cron job ini setelah migrasi sukses dilakukan.
+
+---
+
+### Skenario B: Virtual Private Server (VPS - Ubuntu + Nginx + MySQL)
+
+Metode deployment profesional di VPS menggunakan Git:
+
+#### 1. Persiapan Awal
+Pastikan VPS Anda telah terinstall **PHP 8.2+**, **Composer**, **Node.js/NPM**, **MySQL**, dan **Nginx**.
+
+#### 2. Kloning Repositori
+```bash
+# Clone proyek langsung ke direktori www
+git clone https://github.com/yusufburhani20/umkm.git /var/www/hpp-umkm
+cd /var/www/hpp-umkm
+```
+
+#### 3. Atur Kepemilikan & Hak Akses Folder
+Nginx membutuhkan akses penuh ke folder `storage` dan `bootstrap/cache`:
+```bash
+sudo chown -R www-data:www-data /var/www/hpp-umkm/storage /var/www/hpp-umkm/bootstrap/cache
+sudo chmod -R 775 /var/www/hpp-umkm/storage /var/www/hpp-umkm/bootstrap/cache
+```
+
+#### 4. Jalankan Instalasi & Build
+```bash
+# Buat file env
+cp .env.example .env
+
+# Install Composer & NPM dependencies
+composer install --no-dev --optimize-autoloader
+npm install --legacy-peer-deps
+npm run build
+
+# Generate Key & Jalankan Migrasi
+php artisan key:generate
+php artisan migrate --force
+```
+
+#### 5. Optimasi Kinerja Server (Wajib di Production)
+```bash
+php artisan config:cache
+php artisan route:cache
+php artisan view:cache
+```
+
+#### 6. Konfigurasi Nginx Server Block
+Buat file konfigurasi Nginx baru di `/etc/nginx/sites-available/hpp-umkm`:
+```nginx
+server {
+    listen 80;
+    server_name domainanda.com;
+    root /var/www/hpp-umkm/public;
+
+    add_header X-Frame-Options "SAMEORIGIN";
+    add_header X-Content-Type-Options "nosniff";
+
+    index index.php;
+
+    charset utf-8;
+
+    location / {
+        try_files $uri $uri/ /index.php?$query_string;
+    }
+
+    location = /favicon.ico { access_log off; log_not_found off; }
+    location = /robots.txt  { access_log off; log_not_found off; }
+
+    error_page 404 /index.php;
+
+    location ~ \.php$ {
+        fastcgi_pass unix:/var/run/php/php8.2-fpm.sock;
+        fastcgi_param SCRIPT_FILENAME $realpath_root$fastcgi_script_name;
+        include fastcgi_params;
+    }
+
+    location ~ /\.(?!well-known).* {
+        deny all;
+    }
+}
+```
+Aktifkan konfigurasi dan restart Nginx:
+```bash
+sudo ln -s /etc/nginx/sites-available/hpp-umkm /etc/nginx/sites-enabled/
+sudo nginx -t
+sudo systemctl restart nginx
+```
+
+---
+
 ## 💡 Panduan Alur Penggunaan Pertama
 
 1. **Registrasi Akun Baru**: Buka halaman registrasi untuk membuat akun UMKM baru.
