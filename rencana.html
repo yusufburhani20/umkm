@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<style>
+  body { font-family: Calibri, sans-serif; font-size: 12pt; margin: 2.5cm; color: #1a1a1a; }
+  h1 { font-size: 20pt; color: #2e3a87; border-bottom: 2px solid #2e3a87; padding-bottom: 6px; margin-top: 30px; }
+  h2 { font-size: 14pt; color: #4b5563; margin-top: 20px; }
+  h3 { font-size: 12pt; color: #374151; }
+  .cover { text-align: center; margin-top: 120px; margin-bottom: 120px; }
+  .cover h1 { font-size: 28pt; border: none; }
+  .cover p { font-size: 13pt; color: #6b7280; }
+  table { width: 100%; border-collapse: collapse; margin: 14px 0; font-size: 11pt; }
+  th { background: #2e3a87; color: white; padding: 8px 12px; text-align: left; }
+  td { border: 1px solid #d1d5db; padding: 7px 12px; vertical-align: top; }
+  tr:nth-child(even) td { background: #f8fafc; }
+  .box { background: #f0f4ff; border-left: 4px solid #4f46e5; padding: 12px 16px; margin: 14px 0; border-radius: 4px; }
+  .rumus { background: #f9fafb; border: 1px solid #e5e7eb; padding: 10px 16px; font-family: Courier New, monospace; font-size: 11pt; margin: 10px 0; border-radius: 4px; }
+  .highlight { color: #4f46e5; font-weight: bold; }
+  ul, ol { margin: 8px 0; padding-left: 22px; }
+  li { margin-bottom: 4px; }
+  p { margin: 8px 0; line-height: 1.6; }
+  .pagebreak { page-break-before: always; }
+</style>
+</head>
+<body>
+
+<div class="cover">
+  <h1>📋 RENCANA PRODUK</h1>
+  <h1>SaaS Perhitungan HPP UMKM</h1>
+  <p>Dokumen Perencanaan Lengkap — Versi 1.0</p>
+  <p>Tanggal: 19 Mei 2026</p>
+</div>
+
+<div class="pagebreak"></div>
+
+<h1>BAB 1: APA ITU APLIKASI INI?</h1>
+
+<h2>1.1 Definisi Sederhana</h2>
+<p><b>HPP UMKM</b> adalah aplikasi berbasis web (Software as a Service / SaaS) yang membantu pemilik usaha kecil dan menengah menjawab satu pertanyaan paling krusial dalam bisnis:</p>
+<div class="box">💬 <i>"Berapa seharusnya saya menjual produk ini agar tidak rugi dan tetap untung?"</i></div>
+
+<p>Masalah nyata di lapangan: banyak pemilik UMKM menentukan harga jual <b>secara perkiraan atau perasaan</b>, tanpa tahu berapa sesungguhnya biaya yang dikeluarkan. Akibatnya:</p>
+<ul>
+  <li><b>Harga terlalu murah</b> → usaha berjalan tapi merugi diam-diam</li>
+  <li><b>Harga terlalu mahal</b> → pelanggan kabur ke kompetitor</li>
+  <li><b>Tidak tahu</b> mana produk paling menguntungkan dan mana yang harus dihentikan</li>
+</ul>
+
+<h2>1.2 Istilah Penting</h2>
+<table>
+  <tr><th>Istilah</th><th>Artinya</th></tr>
+  <tr><td>HPP</td><td>Harga Pokok Penjualan — total biaya membuat/mendapatkan 1 unit produk</td></tr>
+  <tr><td>Margin</td><td>Selisih keuntungan antara harga jual dan HPP, dalam persen</td></tr>
+  <tr><td>Overhead</td><td>Biaya tetap bulanan: sewa ruko, listrik, internet — tidak langsung ke produksi</td></tr>
+  <tr><td>SaaS</td><td>Pengguna bayar langganan bulanan, akses via browser, tanpa install apapun</td></tr>
+  <tr><td>Multi-Tenant</td><td>Satu aplikasi dipakai banyak pengguna, data tiap pengguna sepenuhnya terpisah & aman</td></tr>
+</table>
+
+<div class="pagebreak"></div>
+
+<h1>BAB 2: SIAPA PENGGUNANYA?</h1>
+
+<h2>2.1 Target Pengguna Utama</h2>
+<p>Aplikasi ini dirancang untuk <b>pemilik UMKM</b> yang:</p>
+<ul>
+  <li>Memiliki usaha skala kecil hingga menengah di Indonesia</li>
+  <li><b>Tidak berlatar belakang akuntansi</b> — tidak familiar istilah BEP, COGS, dll</li>
+  <li>Menggunakan smartphone atau laptop sehari-hari</li>
+  <li>Butuh solusi cepat, praktis, dan terjangkau</li>
+</ul>
+
+<h2>2.2 Tiga Jenis Usaha yang Dilayani</h2>
+<p>Sistem mendeteksi jenis usaha secara otomatis dan memberikan alur perhitungan berbeda:</p>
+
+<h3>🏭 Tipe 1: MANUFAKTUR (Produksi Sendiri)</h3>
+<p><b>Contoh:</b> Kue rumahan, kerajinan tangan, konveksi, sablon, kosmetik, frozen food.</p>
+<div class="rumus">HPP = Biaya Bahan Baku + Biaya Tenaga Kerja + Alokasi Overhead Bulanan</div>
+<p><i>Contoh: 100 bungkus nastar/bulan. Bahan Rp8.000 + Upah Rp1.500 + Overhead Rp500 = HPP Rp10.000/bungkus</i></p>
+
+<h3>🛒 Tipe 2: DAGANG (Beli & Jual Kembali)</h3>
+<p><b>Contoh:</b> Reseller, toko online, dropshipper, pedagang pasar, toko sembako.</p>
+<div class="rumus">HPP = Harga Beli Supplier + Ongkos Kirim + Biaya Penanganan</div>
+<p><i>Contoh: Beli sepatu Rp85.000 + Ongkir Rp10.000 + Packing Rp2.000 = HPP Rp97.000/pasang</i></p>
+
+<h3>🤝 Tipe 3: JASA (Layanan)</h3>
+<p><b>Contoh:</b> Salon, bengkel, laundry, jasa desain, servis elektronik.</p>
+<div class="rumus">HPP = (Jam Kerja × Tarif per Jam) + Alokasi Overhead Bulanan</div>
+<p><i>Contoh: Blow dry 1 jam × Rp15.000/jam + overhead Rp3.000 = HPP Rp18.000/sesi</i></p>
+
+<div class="pagebreak"></div>
+
+<h1>BAB 3: ALUR PENGGUNAAN LENGKAP (USER JOURNEY)</h1>
+
+<h2>Tahap 1: Mendaftar</h2>
+<ol>
+  <li>Pengguna membuka halaman Landing Page aplikasi</li>
+  <li>Membaca penjelasan singkat manfaat dan cara kerja</li>
+  <li>Klik tombol <b>"Daftar Gratis"</b></li>
+  <li>Isi Nama, Email, Kata Sandi</li>
+  <li>Akun berhasil dibuat → masuk ke Dashboard</li>
+</ol>
+
+<h2>Tahap 2: Onboarding (Pertama Kali Masuk)</h2>
+<p>Saat pertama login, muncul <b>widget selamat datang</b> berwarna yang memandu pengguna mengisi profil usaha:</p>
+<ul>
+  <li><b>Nama Usaha/Toko</b> → contoh: "Dapur Nastar Bu Sari"</li>
+  <li><b>Kategori Industri</b> → pilihan: Makanan & Minuman / Pakaian / Kerajinan / Jasa / Ritel</li>
+  <li><b>Kapasitas Produksi Bulanan</b> → contoh: 500 unit/bulan</li>
+  <li>No. HP/WA dan Alamat (opsional)</li>
+</ul>
+<p>Setelah disimpan, Dashboard aktif penuh dan siap digunakan.</p>
+
+<h2>Tahap 3: Setup Data Master (Dilakukan Sekali)</h2>
+
+<h3>3a. Input Bahan Baku (untuk Manufaktur)</h3>
+<p>Menu <b>"Bahan Baku"</b> → Klik <b>"+ Tambah"</b> → Isi Nama, Satuan, Harga per Unit → Simpan. Ulangi untuk semua bahan yang digunakan.</p>
+<div class="box">💡 <b>Keunggulan:</b> Input harga bahan baku sekali saja. Saat harga pasar naik, cukup update satu kali — semua produk yang menggunakan bahan ini langsung dihitung ulang HPP-nya secara otomatis.</div>
+
+<h3>3b. Input Biaya Overhead Bulanan</h3>
+<p>Menu <b>"Biaya Overhead"</b> → Tambahkan semua biaya tetap bulanan:</p>
+<ul>
+  <li>Sewa ruko: Rp 2.000.000/bulan</li>
+  <li>Listrik: Rp 600.000/bulan</li>
+  <li>Internet: Rp 200.000/bulan</li>
+  <li>Gaji admin: Rp 1.000.000/bulan</li>
+</ul>
+<p><b>Sistem otomatis menghitung:</b> Total Overhead ÷ Kapasitas Bulanan = Biaya overhead per unit produk.</p>
+<p><i>Contoh: Rp3.800.000 ÷ 500 unit = Rp7.600/unit yang akan ditambahkan ke setiap HPP produk manufaktur/jasa.</i></p>
+
+<h2>Tahap 4: Membuat Produk & Menghitung HPP</h2>
+
+<p>Menu <b>"Produk & HPP"</b> → Klik <b>"+ Tambah Produk Baru"</b> → Wizard 3 langkah:</p>
+
+<h3>Langkah 1: Pilih Tipe Produk</h3>
+<p>Sistem bertanya dengan bahasa awam:</p>
+<div class="box">
+  "Bagaimana cara Anda mendapatkan produk ini?"<br><br>
+  🏭 Saya membuat/memproduksi sendiri → alur Manufaktur<br>
+  🛒 Saya beli dari supplier lalu jual → alur Dagang<br>
+  🤝 Saya menjual jasa/layanan → alur Jasa
+</div>
+
+<h3>Langkah 2: Isi Detail (berbeda per tipe)</h3>
+<p>Untuk <b>Manufaktur:</b> pilih bahan dari database lalu isi kuantitas yang dipakai per unit produk, isi jam tenaga kerja dan tarif upah.</p>
+<p>Untuk <b>Dagang:</b> isi harga beli supplier, ongkos kirim, biaya lain-lain.</p>
+<p>Untuk <b>Jasa:</b> isi jam pengerjaan per sesi dan tarif upah karyawan per jam.</p>
+
+<h3>Langkah 3: Lihat Hasil Kalkulasi Real-time</h3>
+<p>Sambil mengisi data, panel sebelah kanan <b>langsung menampilkan</b> ringkasan tanpa perlu klik tombol apapun:</p>
+<table>
+  <tr><th colspan="2">Ringkasan HPP & Rekomendasi</th></tr>
+  <tr><td>Biaya Bahan Baku</td><td>Rp 28.500</td></tr>
+  <tr><td>Biaya Tenaga Kerja</td><td>Rp 15.000</td></tr>
+  <tr><td>Alokasi Overhead</td><td>Rp 7.600</td></tr>
+  <tr><td><b>✅ HPP per Unit</b></td><td><b>Rp 51.100</b></td></tr>
+  <tr><td>Target Margin</td><td>40%</td></tr>
+  <tr><td><span class="highlight">💰 Rekomendasi Harga Jual</span></td><td><span class="highlight">Rp 71.540</span></td></tr>
+</table>
+
+<h2>Tahap 5: Menggunakan Dashboard Analitik</h2>
+<p>Setelah beberapa produk ditambahkan, Dashboard menampilkan gambaran menyeluruh bisnis:</p>
+<ul>
+  <li>Total produk terdaftar</li>
+  <li>Total biaya overhead bulanan</li>
+  <li>Rata-rata margin keuntungan semua produk</li>
+  <li>Produk dengan margin tertinggi (yang paling menguntungkan)</li>
+  <li>Produk dengan margin terendah (yang perlu dievaluasi)</li>
+</ul>
+
+<h2>Skenario Penggunaan Sehari-hari</h2>
+<p><b>Skenario A — Harga Bahan Naik:</b> Tepung terigu naik dari Rp14.000 → Rp17.000/kg. Cukup update di menu Bahan Baku. Semua produk yang pakai tepung otomatis dihitung ulang HPP-nya.</p>
+<p><b>Skenario B — Cek Ganti Supplier:</b> Ubah harga beli sementara, lihat perubahan HPP di preview. Jika cocok simpan, jika tidak batalkan.</p>
+
+<div class="pagebreak"></div>
+
+<h1>BAB 4: FITUR LENGKAP</h1>
+
+<h2>4.1 Sudah Selesai Dibangun ✅</h2>
+<table>
+  <tr><th>No</th><th>Fitur</th><th>Keterangan</th></tr>
+  <tr><td>1</td><td>Registrasi & Login</td><td>Multi-tenant, data tiap pengguna terisolasi sepenuhnya</td></tr>
+  <tr><td>2</td><td>Profil Usaha / Onboarding</td><td>Nama toko, kategori industri, kapasitas produksi</td></tr>
+  <tr><td>3</td><td>Database Bahan Baku</td><td>CRUD lengkap dengan harga per satuan</td></tr>
+  <tr><td>4</td><td>Biaya Overhead Bulanan</td><td>Auto-alokasi ke tiap unit produk berdasarkan kapasitas</td></tr>
+  <tr><td>5</td><td>Kalkulator HPP (3 Tipe)</td><td>Wizard langkah demi langkah dengan preview real-time</td></tr>
+  <tr><td>6</td><td>Dashboard Analitik</td><td>Ringkasan margin, produk terbaik & terburuk</td></tr>
+  <tr><td>7</td><td>Edit Produk + Live Preview</td><td>Update resep dengan kalkulator HPP langsung</td></tr>
+  <tr><td>8</td><td>Landing Page Premium</td><td>Dark-mode modern dengan mockup interaktif</td></tr>
+  <tr><td>9</td><td>Halaman Auth Premium</td><td>Login, Register, Lupa Sandi didesain ulang total</td></tr>
+</table>
+
+<h2>4.2 Akan Dikembangkan Selanjutnya 🔜</h2>
+<table>
+  <tr><th>No</th><th>Fitur</th><th>Prioritas</th></tr>
+  <tr><td>1</td><td>Laporan PDF per produk / per periode</td><td>⭐⭐⭐ Tinggi</td></tr>
+  <tr><td>2</td><td>Grafik tren margin bulanan (visualisasi)</td><td>⭐⭐⭐ Tinggi</td></tr>
+  <tr><td>3</td><td>Sistem Langganan (Free/Starter/Pro/Business)</td><td>⭐⭐⭐ Tinggi</td></tr>
+  <tr><td>4</td><td>Simulasi kenaikan harga bahan baku</td><td>⭐⭐ Sedang</td></tr>
+  <tr><td>5</td><td>Alert notifikasi jika margin produk berbahaya</td><td>⭐⭐ Sedang</td></tr>
+  <tr><td>6</td><td>Catatan penjualan harian + laporan laba-rugi</td><td>⭐⭐ Sedang</td></tr>
+  <tr><td>7</td><td>Ekspor Excel seluruh data produk</td><td>⭐⭐ Sedang</td></tr>
+  <tr><td>8</td><td>Berbagi HPP via WhatsApp / link</td><td>⭐ Rendah</td></tr>
+  <tr><td>9</td><td>Aplikasi Mobile (PWA)</td><td>⭐ Rendah</td></tr>
+</table>
+
+<div class="pagebreak"></div>
+
+<h1>BAB 5: MODEL BISNIS</h1>
+
+<h2>5.1 Sistem Berlangganan (Freemium)</h2>
+<table>
+  <tr><th>Paket</th><th>Harga</th><th>Batas</th><th>Fitur Utama</th></tr>
+  <tr><td><b>Gratis</b></td><td>Rp 0/bulan</td><td>3 produk, 5 bahan baku</td><td>Kalkulator dasar saja</td></tr>
+  <tr><td><b>Starter</b></td><td>Rp 29.000/bulan</td><td>20 produk, bahan tak terbatas</td><td>+ Laporan PDF, + Email support</td></tr>
+  <tr><td><b>Pro</b></td><td>Rp 59.000/bulan</td><td>Semua produk tak terbatas</td><td>+ Grafik, + Simulasi harga, + Multi-kategori</td></tr>
+  <tr><td><b>Business</b></td><td>Rp 149.000/bulan</td><td>Multi-pengguna 1 toko</td><td>Semua Pro + Akses tim + Prioritas support</td></tr>
+</table>
+
+<h2>5.2 Strategi Akuisisi Pengguna</h2>
+<div class="box">
+  Daftar Gratis → Pakai fitur dasar → Kena batas 3 produk → <b>Upgrade Starter</b> → Butuh laporan PDF → <b>Upgrade Pro</b> → Butuh akses tim → <b>Upgrade Business</b>
+</div>
+
+<h1>BAB 6: RUMUS HPP YANG DIGUNAKAN</h1>
+
+<h3>Manufaktur:</h3>
+<div class="rumus">HPP = Σ(Harga Bahan × Kuantitas Pakai) + (Jam Kerja × Tarif/Jam) + (Total Overhead Bulanan ÷ Kapasitas/Bulan)</div>
+
+<h3>Dagang:</h3>
+<div class="rumus">HPP = Harga Beli Supplier + Ongkos Kirim + Biaya Lain-lain</div>
+
+<h3>Jasa:</h3>
+<div class="rumus">HPP = (Jam Kerja × Tarif/Jam) + (Total Overhead Bulanan ÷ Kapasitas/Bulan)</div>
+
+<h3>Rekomendasi Harga Jual:</h3>
+<div class="rumus">Harga Jual = HPP × (1 + Target Margin / 100)
+Contoh: HPP Rp49.500 × (1 + 40/100) = Rp49.500 × 1,4 = Rp69.300</div>
+
+<div class="pagebreak"></div>
+
+<h1>BAB 7: ROADMAP PENGEMBANGAN</h1>
+<table>
+  <tr><th>Fase</th><th>Status</th><th>Isi</th></tr>
+  <tr><td>Fase 1 — Fondasi</td><td>✅ Selesai</td><td>Database, kalkulator HPP 3 tipe, dashboard, tampilan premium</td></tr>
+  <tr><td>Fase 2 — Analitik</td><td>🔜 Selanjutnya</td><td>Laporan PDF, grafik tren margin, simulasi kenaikan harga, alert margin</td></tr>
+  <tr><td>Fase 3 — Monetisasi</td><td>📋 Direncanakan</td><td>Sistem langganan, integrasi Midtrans/Xendit, batas kuota per paket</td></tr>
+  <tr><td>Fase 4 — Ekspansi</td><td>📋 Direncanakan</td><td>Catatan penjualan, laporan laba-rugi, berbagi WA, ekspor Excel, mobile PWA</td></tr>
+</table>
+
+<h1>BAB 8: KESIMPULAN</h1>
+
+<div class="box">
+  <b>Anda sedang membangun:</b> Platform keuangan ringan yang fokus — bukan aplikasi akuntansi rumit seperti Zahir atau SAP, tapi bukan pula sekadar kalkulator biasa.<br><br>
+  <b>Nilai Unik:</b> <i>"Pertama di Indonesia yang membantu pemilik UMKM awam mengetahui HPP produk mereka secara otomatis, tanpa perlu belajar akuntansi, hanya dengan mengisi pertanyaan sesederhana chat WhatsApp."</i><br><br>
+  <b>Potensi Pasar:</b> 64 juta lebih pelaku UMKM di Indonesia masih menentukan harga jual secara perkiraan. Jika hanya 0,1% berlangganan paket Starter Rp29.000/bulan → <b>Rp 1,8 miliar pendapatan per bulan</b>.
+</div>
+
+<p style="margin-top:40px; color:#9ca3af; font-size:10pt; text-align:center;">
+  Dokumen Rencana Produk SaaS HPP UMKM — Versi 1.0 — 19 Mei 2026
+</p>
+
+</body>
+</html>
